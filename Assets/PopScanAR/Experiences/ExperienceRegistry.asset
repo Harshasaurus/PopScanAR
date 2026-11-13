@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf953355a4788a14a8ffbe9357c5b4c8, type: 3}
+  m_Name: ExperienceRegistry
+  m_EditorClassIdentifier: Assembly-CSharp::PopScanAR.Experiences.ExperienceRegistry
+  entries:
+  - key: caramelswirl
+    prefab: {fileID: 1662758818580886671, guid: 5f1ed9ead592837448430b2aef3c8e51, type: 3}
+  - key: catch
+    prefab: {fileID: 8266797305417561247, guid: bae0a54b7192d8a42830bb10e3f20050, type: 3}
+  - key: whack
+    prefab: {fileID: 6002058940761591483, guid: 05e73781e4e1c084b974e8de63b0459b, type: 3}
+  - key: slice
+    prefab: {fileID: 4699675509316471947, guid: 270e34d54283b5e478b1b9ff13f29d45, type: 3}
+  - key: shake
+    prefab: {fileID: 6253414970666260281, guid: 393de0e6cb3eb184694140aa7a00ffa6, type: 3}
+  fallback: {fileID: 8882316399276557804, guid: bc802aa1643e50a45ba6f0d0d2006226, type: 3}

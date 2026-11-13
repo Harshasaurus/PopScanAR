@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4370403398828176178
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 479434784519505607}
+  - component: {fileID: 8266797305417561247}
+  m_Layer: 0
+  m_Name: PackCatch
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &479434784519505607
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4370403398828176178}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8266797305417561247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4370403398828176178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83e331c05b04c0c429f7f5a2a7434792, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PopScanAR.Experiences.PackCatchExperience
+  parts:
+  - {fileID: 1621072753691222282, guid: ba451e9b0b587dd40b515d61e61902e9, type: 3}
+  - {fileID: 3727137319060287645, guid: ba7ec0e4a8270fd479dddf72121a3efd, type: 3}
+  - {fileID: 8243340169158715722, guid: b64247f377b5a214d9c556d8a2bbab21, type: 3}
+  - {fileID: 7905185347552792923, guid: f6bfb3174cbf7a4428a411f3d263d4cc, type: 3}

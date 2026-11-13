@@ -1,0 +1,76 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pop="PopScanAR.UI" editor-extension-mode="False">
+    <ui:Style src="project://database/Assets/PopScanAR/UI/PopScanAR.uss" />
+    <ui:VisualElement name="app" class="app">
+        <ui:VisualElement class="blob" picking-mode="Ignore" style="right: -80px; top: -60px; width: 260px; height: 260px; background-color: rgb(221, 226, 255);" />
+        <ui:VisualElement class="blob" picking-mode="Ignore" style="left: -60px; top: 330px; width: 140px; height: 140px; background-color: rgb(255, 227, 217);" />
+
+        <ui:VisualElement name="app-safe" class="app-safe" picking-mode="Ignore">
+
+            <!-- HOME -->
+            <ui:VisualElement name="home" class="app-screen">
+                <ui:ScrollView name="home-scroll" class="app-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
+                    <ui:VisualElement class="app-content">
+                        <ui:VisualElement class="app-header">
+                            <ui:VisualElement class="row">
+                                <ui:VisualElement class="logo-mark" />
+                                <ui:Label text="Pop" class="word word-pop" />
+                                <ui:Label text="Scan" class="word" />
+                                <ui:Label text="AR" class="word-ar" />
+                            </ui:VisualElement>
+                            <ui:Button name="home-rewards" class="rewards-chip">
+                                <ui:VisualElement class="star-dot" picking-mode="Ignore"><pop:PopIcon icon="star" /></ui:VisualElement>
+                                <ui:Label name="home-badges" text="0" class="chip-count" picking-mode="Ignore" />
+                            </ui:Button>
+                        </ui:VisualElement>
+
+                        <ui:Label text="Hey there" class="t-strong hello" />
+                        <ui:Label text="Find a pack,&#10;start a quest" class="t-display home-title" />
+
+                        <ui:Button name="scan-cta" class="scan-card">
+                            <ui:VisualElement class="scan-icon-box" picking-mode="Ignore"><pop:PopIcon icon="scan" /></ui:VisualElement>
+                            <ui:VisualElement picking-mode="Ignore">
+                                <ui:Label text="Scan a pack" class="t-h4 t-white" picking-mode="Ignore" />
+                                <ui:Label text="Box, bag, bottle or bar" class="t-small" picking-mode="Ignore" style="color: rgb(220, 226, 255);" />
+                            </ui:VisualElement>
+                        </ui:Button>
+
+                        <ui:Label text="Live quests" class="t-h5 section-title" />
+                        <ui:VisualElement name="quest-grid" class="quest-grid" />
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+
+            <!-- REWARDS -->
+            <ui:VisualElement name="wallet" class="app-screen hidden">
+                <ui:ScrollView name="wallet-scroll" class="app-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
+                    <ui:VisualElement class="app-content">
+                        <ui:Label text="Your rewards" class="t-h1" style="margin-top: 4px;" />
+                        <ui:Label name="wallet-sub" text="0 badges earned" class="t-strong" style="margin-top: 2px;" />
+                        <ui:VisualElement class="tabs">
+                            <ui:Button name="tab-badges" text="Badges" class="tab tab--active" />
+                            <ui:Button name="tab-codes" text="Codes" class="tab" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="wallet-list" class="reward-list" />
+                        <ui:Label name="tofind-title" text="Still to find" class="t-h5" style="margin: 16px 0 12px 0;" />
+                        <ui:VisualElement name="tofind-list" />
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="bottom-nav" class="bottom-nav">
+                <ui:Button name="nav-home" class="nav-item nav-item--active">
+                    <pop:PopIcon icon="home" />
+                    <ui:Label text="Home" class="nav-label" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="nav-scan" class="nav-item">
+                    <pop:PopIcon icon="scan" />
+                    <ui:Label text="Scan" class="nav-label" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="nav-rewards" class="nav-item">
+                    <pop:PopIcon icon="star" />
+                    <ui:Label text="Rewards" class="nav-label" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,113 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:pop="PopScanAR.UI" editor-extension-mode="False">
+    <ui:Style src="project://database/Assets/PopScanAR/UI/PopScanAR.uss" />
+    <ui:VisualElement name="root" class="scanner" picking-mode="Ignore" style="flex-grow: 1;">
+        <ui:VisualElement name="safe" class="safe" picking-mode="Ignore">
+
+            <ui:VisualElement name="scan-overlay" picking-mode="Ignore" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0;">
+                <ui:VisualElement class="center-row hint-row" picking-mode="Ignore">
+                    <ui:Label name="hint" text="Fit the pack inside the frame" class="hint-pill" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="center-row reticle-row" picking-mode="Ignore">
+                    <ui:VisualElement name="reticle" class="reticle" picking-mode="Ignore">
+                        <ui:VisualElement class="reticle-dot dot-tl" picking-mode="Ignore" />
+                        <ui:VisualElement class="reticle-dot dot-tr" picking-mode="Ignore" />
+                        <ui:VisualElement class="reticle-dot dot-bl" picking-mode="Ignore" />
+                        <ui:VisualElement class="reticle-dot dot-br" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="center-row toast-row" picking-mode="Ignore">
+                <ui:Label name="toast" text="That pack isn't part of a quest yet" class="toast hidden" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="top-bar" class="top-bar" picking-mode="Ignore">
+                <ui:Button name="close-button" class="round-button" tooltip="Close">
+                    <pop:PopIcon icon="close" />
+                </ui:Button>
+                <ui:VisualElement name="hud" class="hud hidden" picking-mode="Ignore">
+                    <ui:Label name="hud-time" text="0:20" class="hud-time" />
+                    <ui:VisualElement class="hud-track" picking-mode="Ignore">
+                        <ui:VisualElement name="hud-fill" class="hud-fill" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="hud-score" text="0" class="hud-score" />
+                </ui:VisualElement>
+                <ui:Button name="torch-button" class="round-button" tooltip="Torch">
+                    <pop:PopIcon icon="bolt" />
+                </ui:Button>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="sheet-searching" class="sheet">
+                <ui:VisualElement class="sheet-handle" />
+                <ui:VisualElement class="row">
+                    <ui:VisualElement class="spinner-box">
+                        <ui:VisualElement name="spinner" class="spinner" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="grow">
+                        <ui:Label name="searching-title" text="Looking for a pack…" class="t-h5" />
+                        <ui:Label text="Good light helps. Hold steady." class="t-small" style="margin-top: 2px;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="sheet-found" class="sheet hidden">
+                <ui:VisualElement class="chips">
+                    <ui:Label name="found-brand" text="Brand" class="chip chip-peach" />
+                    <ui:Label name="found-duration" text="20 seconds" class="chip chip-blue" />
+                </ui:VisualElement>
+                <ui:Label name="found-title" text="Game" class="t-h2" />
+                <ui:Label name="found-desc" text="How to play." class="t-body" style="margin-top: 6px;" />
+                <ui:VisualElement class="progress-track">
+                    <ui:VisualElement name="found-fill" class="progress-fill" />
+                </ui:VisualElement>
+                <ui:Label name="found-status" text="Getting it ready · 0%" class="t-caption" />
+                <ui:Button name="play-button" text="Let's play" class="primary-button" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="sheet-paused" class="sheet hidden">
+                <ui:Label text="Where did the pack go?" class="t-h3" />
+                <ui:Label name="paused-body" text="Point back at the pack. Your game picks up right where you left it." class="t-body" style="margin-top: 6px;" />
+                <ui:VisualElement name="offline-notice" class="notice hidden">
+                    <ui:Label text="You're offline. Playing the saved copy." />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <ui:VisualElement name="sheet-reward" class="reward-screen hidden">
+            <ui:VisualElement class="confetti" picking-mode="Ignore" style="left: -40px; top: 80px; width: 120px; height: 120px; border-top-left-radius: 60px; border-top-right-radius: 60px; border-bottom-left-radius: 60px; border-bottom-right-radius: 60px; background-color: rgb(79, 107, 255);" />
+            <ui:VisualElement class="confetti" picking-mode="Ignore" style="right: -50px; top: 260px; width: 160px; height: 160px; border-top-left-radius: 80px; border-top-right-radius: 80px; border-bottom-left-radius: 80px; border-bottom-right-radius: 80px; background-color: rgb(79, 107, 255);" />
+            <ui:VisualElement class="confetti" picking-mode="Ignore" style="left: 70px; top: 120px; width: 14px; height: 14px; rotate: 20deg; background-color: rgb(255, 177, 153);" />
+            <ui:VisualElement class="confetti" picking-mode="Ignore" style="right: 80px; top: 96px; width: 12px; height: 12px; border-top-left-radius: 6px; border-top-right-radius: 6px; border-bottom-left-radius: 6px; border-bottom-right-radius: 6px; background-color: rgb(255, 212, 92);" />
+            <ui:VisualElement class="confetti" picking-mode="Ignore" style="right: 60px; top: 220px; width: 16px; height: 8px; rotate: -30deg; background-color: rgb(255, 255, 255);" />
+            <ui:VisualElement class="confetti" picking-mode="Ignore" style="left: 50px; top: 270px; width: 10px; height: 10px; border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; background-color: rgb(255, 212, 92);" />
+
+            <ui:VisualElement name="reward-safe" class="safe" picking-mode="Ignore">
+                <ui:Button name="reward-close" class="round-button reward-close" tooltip="Close">
+                    <pop:PopIcon icon="close" />
+                </ui:Button>
+                <ui:VisualElement class="reward-hero" picking-mode="Ignore">
+                    <ui:VisualElement class="reward-badge" picking-mode="Ignore">
+                        <ui:VisualElement name="reward-pack" class="reward-pack" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="reward-score" text="24 caught" class="t-h1 reward-title" />
+                    <ui:Label name="reward-sub" text="Your best yet." class="reward-sub" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="sheet">
+                    <ui:Label name="reward-heading" text="Your reward" class="t-small" />
+                    <ui:VisualElement name="reward-card" class="reward-card">
+                        <ui:VisualElement class="grow">
+                            <ui:Label name="reward-label" text="Badge" class="t-h5" style="font-size: 20px;" />
+                            <ui:Label name="reward-code" text="CODE" class="reward-code" />
+                        </ui:VisualElement>
+                        <ui:Button name="copy-button" text="Copy" class="pill-button" />
+                    </ui:VisualElement>
+                    <ui:Label name="reward-note" text="Saved to your rewards" class="t-caption" />
+                    <ui:Button name="again-button" text="Scan another pack" class="primary-button" />
+                    <ui:Button name="home-button" text="Back to home" class="text-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

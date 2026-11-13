@@ -1,0 +1,311 @@
+/* PopScanAR "Soft pop" styles. Units are design pixels: PanelSettings scales a 390 px wide frame to the screen.
+   Values mirror the Soft pop mockups (Fredoka headings, Nunito body, lavender ground, electric blue, peach). */
+
+.scanner, .app {
+    --pop-bg: #EEF0FF;
+    --pop-surface: #FFFFFF;
+    --pop-primary: #3D5AFE;
+    --pop-primary-lip: #2A3FC4;
+    --pop-primary-tint: #DDE2FF;
+    --pop-on-primary-muted: #DCE2FF;
+    --pop-peach: #FFB199;
+    --pop-peach-tint: #FFE3D9;
+    --pop-peach-ink: #6B2A14;
+    --pop-ink: #1B1D3A;
+    --pop-muted: #5A5F80;
+    --pop-divider: #D4D7EA;
+    --pop-dashed: #B9BEDD;
+    -unity-font-definition: url("Fonts/Nunito SDF.asset");
+    color: var(--pop-ink);
+}
+
+.scanner { flex-grow: 1; }
+
+.unity-label {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+}
+
+.hidden { display: none; }
+
+/* ---------- type scale ---------- */
+
+.t-display { -unity-font-definition: url("Fonts/Fredoka SDF.asset"); -unity-font-style: bold; font-size: 38px; }
+.t-h1      { -unity-font-definition: url("Fonts/Fredoka SDF.asset"); -unity-font-style: bold; font-size: 34px; }
+.t-h2      { -unity-font-definition: url("Fonts/Fredoka SDF.asset"); -unity-font-style: bold; font-size: 30px; }
+.t-h3      { -unity-font-definition: url("Fonts/Fredoka SDF.asset"); -unity-font-style: bold; font-size: 28px; }
+.t-h4      { -unity-font-definition: url("Fonts/Fredoka SDF.asset"); -unity-font-style: bold; font-size: 24px; }
+.t-h5      { -unity-font-definition: url("Fonts/Fredoka SDF.asset"); -unity-font-style: bold; font-size: 21px; }
+.t-h6      { -unity-font-definition: url("Fonts/Fredoka SDF.asset"); -unity-font-style: bold; font-size: 17px; }
+.t-body    { font-size: 15px; color: var(--pop-muted); }
+.t-strong  { font-size: 16px; -unity-font-style: bold; color: var(--pop-muted); }
+.t-small   { font-size: 14px; -unity-font-style: bold; color: var(--pop-muted); }
+.t-caption { font-size: 13px; -unity-font-style: bold; color: var(--pop-muted); }
+.t-white   { color: #FFFFFF; }
+
+.pop-icon { width: 22px; height: 22px; }
+
+/* ---------- shared controls ---------- */
+
+.round-button {
+    width: 48px; height: 48px;
+    border-radius: 24px;
+    margin: 0; padding: 0;
+    border-width: 0;
+    background-color: var(--pop-surface);
+    color: var(--pop-ink);
+    align-items: center;
+    justify-content: center;
+}
+.round-button:active { scale: 0.94 0.94; }
+.round-button--on { background-color: var(--pop-primary); color: #FFFFFF; }
+
+.primary-button {
+    height: 58px;
+    margin: 18px 0 0 0;
+    padding: 0;
+    border-width: 0;
+    border-bottom-width: 6px;
+    border-bottom-color: var(--pop-primary-lip);
+    border-radius: 29px;
+    background-color: var(--pop-primary);
+    color: #FFFFFF;
+    -unity-font-definition: url("Fonts/Fredoka SDF.asset");
+    -unity-font-style: bold;
+    font-size: 20px;
+    -unity-text-align: middle-center;
+}
+.primary-button:active { translate: 0 4px; border-bottom-width: 2px; }
+.primary-button:disabled { background-color: var(--pop-divider); border-bottom-color: var(--pop-dashed); color: var(--pop-muted); }
+
+.text-button {
+    height: 50px;
+    margin: 12px 0 0 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--pop-primary-lip);
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.pill-button {
+    height: 44px;
+    margin: 0;
+    padding: 0 16px;
+    border-width: 0;
+    border-radius: 22px;
+    background-color: var(--pop-surface);
+    color: var(--pop-ink);
+    font-size: 15px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+.pill-button:active { scale: 0.96 0.96; }
+
+.chip {
+    font-size: 13px;
+    -unity-font-style: bold;
+    padding: 4px 10px;
+    border-radius: 10px;
+    margin-right: 8px;
+}
+.chip-peach { background-color: var(--pop-peach-tint); color: var(--pop-peach-ink); }
+.chip-blue { background-color: var(--pop-primary-tint); color: var(--pop-primary-lip); }
+.chips { flex-direction: row; margin-bottom: 10px; }
+
+.row { flex-direction: row; align-items: center; }
+.grow { flex-grow: 1; flex-shrink: 1; }
+
+/* ================= Scanner overlay ================= */
+
+.safe { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+
+.top-bar {
+    position: absolute;
+    left: 22px; right: 22px; top: 22px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hud {
+    flex-grow: 1;
+    height: 52px;
+    margin: 0 0 0 10px;
+    padding: 0 8px 0 18px;
+    border-radius: 26px;
+    background-color: var(--pop-surface);
+    flex-direction: row;
+    align-items: center;
+}
+.hud-time { -unity-font-definition: url("Fonts/Fredoka SDF.asset"); -unity-font-style: bold; font-size: 21px; min-width: 46px; }
+.hud-track { flex-grow: 1; height: 10px; margin: 0 12px 0 10px; border-radius: 5px; background-color: var(--pop-bg); overflow: hidden; }
+.hud-fill { height: 100%; width: 100%; border-radius: 5px; background-color: var(--pop-primary); }
+.hud-score {
+    height: 38px; min-width: 46px;
+    padding: 0 12px;
+    border-radius: 19px;
+    background-color: var(--pop-peach-tint);
+    color: var(--pop-peach-ink);
+    -unity-font-definition: url("Fonts/Fredoka SDF.asset");
+    -unity-font-style: bold;
+    font-size: 19px;
+    -unity-text-align: middle-center;
+}
+
+.center-row { position: absolute; left: 0; right: 0; flex-direction: row; justify-content: center; }
+.hint-row { top: 172px; }
+.reticle-row { top: 240px; }
+.toast-row { top: 100px; }
+
+.hint-pill {
+    white-space: nowrap;
+    padding: 10px 18px;
+    border-radius: 20px;
+    background-color: var(--pop-surface);
+    -unity-font-definition: url("Fonts/Fredoka SDF.asset");
+    -unity-font-style: bold;
+    font-size: 17px;
+    -unity-text-align: middle-center;
+}
+
+.reticle { width: 270px; height: 320px; border-width: 4px; border-color: #FFFFFF; border-radius: 44px;
+    transition-property: scale, border-color, border-width, background-color; transition-duration: 0.3s; transition-timing-function: ease-out-back; }
+.reticle-dot { position: absolute; width: 20px; height: 20px; border-radius: 10px; border-width: 3px; border-color: #FFFFFF; background-color: var(--pop-primary);
+    transition-property: scale, background-color; transition-duration: 0.3s; transition-timing-function: ease-out-back; }
+/* Pack found: the frame snaps in tighter, thickens and glows in the brand colour (set from code), then the overlay fades. */
+.reticle--locked { scale: 0.86 0.86; border-width: 7px; }
+.reticle--locked .reticle-dot { scale: 1.5 1.5; }
+#scan-overlay { transition-property: opacity; transition-duration: 0.3s; }
+.scan-overlay--fading { opacity: 0; }
+.dot-tl { left: -12px; top: -12px; }
+.dot-tr { right: -12px; top: -12px; }
+.dot-bl { left: -12px; bottom: -12px; }
+.dot-br { right: -12px; bottom: -12px; }
+
+.toast {
+    max-width: 320px;
+    padding: 10px 16px;
+    border-radius: 18px;
+    background-color: var(--pop-peach-tint);
+    color: var(--pop-peach-ink);
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.sheet {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 24px 22px 34px 22px;
+    border-top-left-radius: 34px;
+    border-top-right-radius: 34px;
+    background-color: var(--pop-surface);
+}
+.sheet-handle { width: 40px; height: 5px; border-radius: 3px; align-self: center; margin-bottom: 16px; background-color: var(--pop-divider); }
+
+.spinner-box { width: 52px; height: 52px; border-radius: 18px; background-color: var(--pop-primary-tint); align-items: center; justify-content: center; margin-right: 14px; }
+.spinner { width: 22px; height: 22px; border-radius: 11px; border-width: 4px; border-color: var(--pop-primary); border-right-color: var(--pop-primary-tint); }
+
+.progress-track { height: 12px; margin: 18px 0 8px 0; border-radius: 6px; background-color: var(--pop-bg); overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; border-radius: 6px; background-color: var(--pop-primary); }
+
+.notice { flex-direction: row; align-items: center; margin-top: 18px; padding: 12px 16px; border-radius: 20px; background-color: #FFF1EC; }
+.notice .unity-label { color: var(--pop-peach-ink); font-size: 14px; -unity-font-style: bold; }
+
+/* ---------- reward: full-screen blue, like the mockup ---------- */
+
+.reward-screen { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: var(--pop-primary); }
+.confetti { position: absolute; border-radius: 8px; }
+.reward-close { position: absolute; top: 22px; right: 22px; }
+.reward-hero { position: absolute; left: 22px; right: 22px; top: 100px; align-items: center; }
+.reward-badge { width: 160px; height: 160px; border-radius: 80px; background-color: var(--pop-surface); align-items: center; justify-content: center; overflow: hidden; }
+.reward-pack { width: 150px; height: 150px; -unity-background-scale-mode: scale-to-fit; }
+.reward-title { margin-top: 24px; color: #FFFFFF; -unity-text-align: upper-center; }
+.reward-sub { margin-top: 4px; color: var(--pop-on-primary-muted); -unity-text-align: upper-center; font-size: 16px; -unity-font-style: bold; }
+.reward-card { flex-direction: row; align-items: center; margin: 10px 0 6px 0; padding: 14px 14px 14px 18px; border-radius: 24px; background-color: var(--pop-bg); }
+.reward-code { font-size: 18px; letter-spacing: 3px; color: var(--pop-primary-lip); -unity-font-definition: url("Fonts/Fredoka SDF.asset"); margin-top: 2px; }
+
+/* ================= App shell: Home + Rewards ================= */
+
+.app { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: var(--pop-bg); }
+.app-safe { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.app-screen { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.app-scroll { flex-grow: 1; }
+.app-content { padding: 22px 22px 120px 22px; }
+.blob { position: absolute; border-radius: 200px; }
+
+.app-header { flex-direction: row; justify-content: space-between; align-items: center; }
+.logo-mark { width: 38px; height: 38px; margin-right: 8px; background-image: url("Brand/popscan_logo.png"); -unity-background-scale-mode: scale-to-fit; }
+.logo-dot { width: 14px; height: 14px; border-radius: 7px; background-color: var(--pop-peach); }
+.word { -unity-font-definition: url("Fonts/Fredoka SDF.asset"); -unity-font-style: bold; font-size: 22px; }
+.word-pop { color: var(--pop-primary-lip); }
+.word-ar {
+    -unity-font-definition: url("Fonts/Fredoka SDF.asset");
+    -unity-font-style: bold;
+    font-size: 14px;
+    color: var(--pop-peach-ink);
+    background-color: var(--pop-peach);
+    border-radius: 8px;
+    padding: 1px 6px;
+    margin-left: 4px;
+}
+
+.rewards-chip { flex-direction: row; align-items: center; height: 44px; padding: 0 14px 0 10px; margin: 0; border-width: 0; border-radius: 22px; background-color: var(--pop-surface); }
+.rewards-chip:active { scale: 0.96 0.96; }
+.star-dot { width: 24px; height: 24px; border-radius: 12px; background-color: var(--pop-peach); color: var(--pop-peach-ink); align-items: center; justify-content: center; margin-right: 6px; }
+.star-dot .pop-icon { width: 15px; height: 15px; }
+.chip-count { font-size: 15px; -unity-font-style: bold; color: var(--pop-ink); }
+
+.hello { margin-top: 30px; }
+.home-title { margin-top: 2px; }
+
+.scan-card {
+    flex-direction: row;
+    align-items: center;
+    height: 96px;
+    margin: 26px 0 0 0;
+    padding: 0 22px;
+    border-width: 0;
+    border-bottom-width: 7px;
+    border-bottom-color: var(--pop-primary-lip);
+    border-radius: 30px;
+    background-color: var(--pop-primary);
+}
+.scan-card:active { translate: 0 4px; border-bottom-width: 3px; }
+.scan-icon-box { width: 56px; height: 56px; border-radius: 20px; background-color: #FFFFFF; color: var(--pop-primary); margin-right: 16px; align-items: center; justify-content: center; }
+.scan-icon-box .pop-icon { width: 30px; height: 30px; }
+
+.section-title { margin: 36px 0 14px 0; }
+
+.quest-grid { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+.quest-tile { width: 48.3%; margin-bottom: 12px; padding: 14px; border-radius: 26px; background-color: var(--pop-surface); }
+.quest-tile:active { scale: 0.97 0.97; }
+.quest-art { height: 92px; border-radius: 18px; align-items: center; justify-content: center; overflow: hidden; }
+.quest-pack { width: 100%; height: 100%; -unity-background-scale-mode: scale-to-fit; }
+.quest-name { margin-top: 10px; }
+.quest-done { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 13px; background-color: var(--pop-primary); color: #FFFFFF; align-items: center; justify-content: center; }
+.quest-done .pop-icon { width: 16px; height: 16px; }
+
+/* rewards screen */
+.tabs { flex-direction: row; margin-top: 20px; padding: 5px; border-radius: 26px; background-color: var(--pop-surface); }
+.tab { flex-grow: 1; flex-basis: 0; height: 42px; margin: 0; border-width: 0; border-radius: 21px; background-color: rgba(0, 0, 0, 0); color: var(--pop-muted); font-size: 15px; -unity-font-style: bold; -unity-text-align: middle-center; }
+.tab--active { background-color: var(--pop-primary); color: #FFFFFF; }
+
+.reward-list { margin-top: 18px; }
+.reward-item { flex-direction: row; align-items: center; padding: 14px; margin-bottom: 12px; border-radius: 26px; background-color: var(--pop-surface); }
+.reward-thumb { width: 64px; height: 64px; border-radius: 20px; margin-right: 14px; align-items: center; justify-content: center; overflow: hidden; }
+.reward-thumb .quest-pack { width: 112%; height: 112%; }
+.locked-item { flex-direction: row; align-items: center; padding: 14px; margin-bottom: 12px; border-radius: 26px; border-width: 2px; border-color: var(--pop-dashed); }
+.locked-thumb { width: 52px; height: 52px; border-radius: 18px; margin-right: 14px; background-color: var(--pop-surface); color: var(--pop-muted); align-items: center; justify-content: center; }
+.empty { margin: 24px 8px; -unity-text-align: upper-center; }
+
+/* bottom nav: the active item is a labelled pill, the rest are icons */
+.bottom-nav { position: absolute; left: 22px; right: 22px; bottom: 22px; height: 66px; border-radius: 33px; background-color: var(--pop-surface); flex-direction: row; align-items: center; justify-content: space-around; }
+.nav-item { flex-direction: row; align-items: center; justify-content: center; height: 46px; min-width: 46px; padding: 0 12px; margin: 0; border-width: 0; border-radius: 23px; background-color: rgba(0, 0, 0, 0); color: var(--pop-muted); }
+.nav-label { display: none; margin-left: 8px; font-size: 14px; -unity-font-style: bold; color: var(--pop-primary-lip); }
+.nav-item--active { background-color: var(--pop-primary-tint); color: var(--pop-primary-lip); padding: 0 18px; }
+.nav-item--active .nav-label { display: flex; }
