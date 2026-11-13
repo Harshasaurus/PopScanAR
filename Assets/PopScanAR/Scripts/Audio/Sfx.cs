@@ -66,7 +66,7 @@ namespace PopScanAR.Audio
             if (UnityEngine.Object.FindFirstObjectByType<AudioListener>() == null && Camera.main != null)
                 Camera.main.gameObject.AddComponent<AudioListener>();
             var go = new GameObject("PopScanAR Sfx");
-            UnityEngine.Object.DontDestroyOnLoad(go);
+            if (Application.isPlaying) UnityEngine.Object.DontDestroyOnLoad(go);
             sources = new AudioSource[Voices];
             for (int i = 0; i < Voices; i++)
             {
